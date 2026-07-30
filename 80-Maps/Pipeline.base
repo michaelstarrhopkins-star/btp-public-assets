@@ -1,0 +1,101 @@
+filters:
+  and:
+    - 'note.type == "project"'
+formulas:
+  days_left: '((note.due - today()) / 86400000).round(0)'
+properties:
+  due:
+    displayName: Due
+  area:
+    displayName: Area
+  status:
+    displayName: Status
+  outcome:
+    displayName: Outcome
+  formula.days_left:
+    displayName: Days left
+views:
+  - type: table
+    name: Active
+    filters:
+      and:
+        - 'status == "active"'
+    order:
+      - file.name
+      - due
+      - formula.days_left
+      - area
+    sort:
+      - property: note.due
+        direction: ASC
+
+  - type: table
+    name: Overdue
+    filters:
+      and:
+        - 'status == "active"'
+        - 'note.due < today()'
+    order:
+      - file.name
+      - due
+      - formula.days_left
+      - area
+    sort:
+      - property: note.due
+        direction: ASC
+
+  - type: table
+    name: This fortnight
+    filters:
+      and:
+        - 'status == "active"'
+        - 'note.due <= today() + "14d"'
+        - 'note.due >= today()'
+    order:
+      - file.name
+      - due
+      - formula.days_left
+      - area
+    sort:
+      - property: note.due
+        direction: ASC
+
+  - type: table
+    name: By area
+    groupBy:
+      property: note.area
+      direction: ASC
+    order:
+      - file.name
+      - status
+      - due
+    sort:
+      - property: note.due
+        direction: ASC
+
+  - type: table
+    name: Parked
+    filters:
+      and:
+        - 'status == "paused"'
+    order:
+      - file.name
+      - area
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: ASC
+
+  - type: table
+    name: Done
+    filters:
+      and:
+        - 'status == "done"'
+    order:
+      - file.name
+      - outcome
+      - area
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC

@@ -1,0 +1,90 @@
+filters:
+  and:
+    - 'note.type == "person"'
+formulas:
+  days_since_contact: '((today() - note.last_contact) / 86400000).round(0)'
+properties:
+  role:
+    displayName: Role
+  party:
+    displayName: Party
+  jurisdiction:
+    displayName: Jurisdiction
+  affiliation:
+    displayName: Affiliation
+  last_contact:
+    displayName: Last contact
+  status:
+    displayName: Status
+  formula.days_since_contact:
+    displayName: Days since
+views:
+  - type: table
+    name: Roster
+    order:
+      - file.name
+      - role
+      - party
+      - jurisdiction
+      - status
+    sort:
+      - property: file.name
+        direction: ASC
+
+  - type: table
+    name: Active
+    filters:
+      and:
+        - 'status == "active"'
+    order:
+      - file.name
+      - role
+      - last_contact
+      - formula.days_since_contact
+    sort:
+      - property: note.last_contact
+        direction: ASC
+
+  - type: table
+    name: Going cold
+    filters:
+      and:
+        - 'status == "active"'
+        - 'note.last_contact < today() - "90d"'
+    order:
+      - file.name
+      - role
+      - last_contact
+      - formula.days_since_contact
+    sort:
+      - property: note.last_contact
+        direction: ASC
+
+  - type: table
+    name: By affiliation
+    groupBy:
+      property: note.affiliation
+      direction: ASC
+    order:
+      - file.name
+      - role
+      - jurisdiction
+      - status
+    sort:
+      - property: file.name
+        direction: ASC
+
+  - type: table
+    name: Watching
+    filters:
+      and:
+        - 'status == "watching"'
+    order:
+      - file.name
+      - role
+      - party
+      - jurisdiction
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC

@@ -1,0 +1,45 @@
+filters:
+  and:
+    - 'file.inFolder("00-Inbox")'
+formulas:
+  age_days: '((now() - file.ctime) / 86400000).round(0)'
+properties:
+  formula.age_days:
+    displayName: Age (days)
+views:
+  - type: table
+    name: Everything
+    order:
+      - file.name
+      - formula.age_days
+      - file.ext
+      - file.ctime
+    sort:
+      - property: file.ctime
+        direction: ASC
+
+  - type: table
+    name: Rotting
+    filters:
+      and:
+        - 'file.ctime < today() - "7d"'
+    order:
+      - file.name
+      - formula.age_days
+      - file.ctime
+    sort:
+      - property: file.ctime
+        direction: ASC
+
+  - type: table
+    name: Untyped notes
+    filters:
+      and:
+        - 'file.ext == "md"'
+        - '!file.hasProperty("type")'
+    order:
+      - file.name
+      - formula.age_days
+    sort:
+      - property: file.ctime
+        direction: ASC
