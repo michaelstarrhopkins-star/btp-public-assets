@@ -1,0 +1,90 @@
+/* ===========================================================================
+   Second Brain — vault snippet
+   Enable at: Settings → Appearance → CSS snippets → second-brain
+   Purpose: make note status and source credibility legible at a glance, and
+   keep long-form reading comfortable. Nothing here changes layout structure,
+   so it stays compatible with community themes.
+   =========================================================================== */
+
+.theme-light {
+  --sb-seed: #b8860b;
+  --sb-developing: #2f6fb0;
+  --sb-evergreen: #2e7d4f;
+  --sb-killed: #8a8a8a;
+  --sb-hot: #c8402c;
+}
+
+.theme-dark {
+  --sb-seed: #d9a441;
+  --sb-developing: #6aa9e0;
+  --sb-evergreen: #5fbf8a;
+  --sb-killed: #7a7a7a;
+  --sb-hot: #e8604a;
+}
+
+/* --- Reading comfort ---------------------------------------------------- */
+
+.markdown-preview-view,
+.markdown-source-view.mod-cm6 .cm-line {
+  line-height: 1.65;
+}
+
+/* Long-form drafting wants a narrower measure than the default. */
+.markdown-source-view.is-readable-line-width .cm-contentContainer,
+.markdown-preview-view.is-readable-line-width .markdown-preview-sizer {
+  max-width: 46rem;
+}
+
+/* --- Status colouring in property pills --------------------------------- */
+
+.metadata-property[data-property-key="status"] .metadata-input-longtext {
+  font-weight: 600;
+}
+
+/* --- Tag legibility ------------------------------------------------------ */
+
+.tag {
+  font-size: 0.8em;
+  padding: 1px 7px;
+  border-radius: 10px;
+  opacity: 0.9;
+}
+
+a.tag[href="#seed"] { color: var(--sb-seed); }
+a.tag[href="#evergreen"] { color: var(--sb-evergreen); }
+a.tag[href="#hot"] { color: var(--sb-hot); font-weight: 600; }
+a.tag[href="#killed"] { color: var(--sb-killed); text-decoration: line-through; }
+
+/* --- Blockquotes as pull-quotes ------------------------------------------ */
+/* Source notes lean on blockquotes for verbatim quotation. Make the visual
+   distinction between "their words" and "my words" impossible to miss. */
+
+.markdown-rendered blockquote {
+  border-left: 3px solid var(--sb-hot);
+  background: var(--background-secondary);
+  padding: 0.4em 1em;
+  font-style: normal;
+}
+
+/* --- Bases tables --------------------------------------------------------- */
+
+.bases-table-container {
+  font-size: 0.92em;
+}
+
+.bases-table-container th {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* --- Callouts used by the templates -------------------------------------- */
+
+.callout[data-callout="verify"] {
+  --callout-color: 200, 64, 44;
+  --callout-icon: lucide-shield-alert;
+}
+
+.callout[data-callout="angle"] {
+  --callout-color: 217, 164, 65;
+  --callout-icon: lucide-flame;
+}

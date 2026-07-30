@@ -1,0 +1,102 @@
+filters:
+  and:
+    - 'note.type == "angle"'
+formulas:
+  idle_days: '((now() - file.mtime) / 86400000).round(0)'
+properties:
+  hook:
+    displayName: Hook
+  heat:
+    displayName: Heat
+  status:
+    displayName: Status
+  format:
+    displayName: Format
+  target:
+    displayName: Target
+  shipped_url:
+    displayName: Ran at
+  killed_reason:
+    displayName: Killed because
+  formula.idle_days:
+    displayName: Idle (days)
+views:
+  - type: table
+    name: Hot list
+    limit: 25
+    filters:
+      and:
+        - 'status != "shipped"'
+        - 'status != "killed"'
+    order:
+      - file.name
+      - hook
+      - heat
+      - status
+      - format
+      - formula.idle_days
+    sort:
+      - property: note.heat
+        direction: DESC
+      - property: file.mtime
+        direction: DESC
+
+  - type: table
+    name: By status
+    groupBy:
+      property: note.status
+      direction: ASC
+    order:
+      - file.name
+      - heat
+      - format
+      - target
+      - formula.idle_days
+    sort:
+      - property: note.heat
+        direction: DESC
+
+  - type: table
+    name: Stalled
+    filters:
+      and:
+        - 'status != "shipped"'
+        - 'status != "killed"'
+        - 'file.mtime < today() - "14d"'
+    order:
+      - file.name
+      - status
+      - heat
+      - formula.idle_days
+    sort:
+      - property: file.mtime
+        direction: ASC
+
+  - type: table
+    name: Shipped
+    filters:
+      and:
+        - 'status == "shipped"'
+    order:
+      - file.name
+      - format
+      - target
+      - shipped_url
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+
+  - type: table
+    name: Graveyard
+    filters:
+      and:
+        - 'status == "killed"'
+    order:
+      - file.name
+      - killed_reason
+      - heat
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC

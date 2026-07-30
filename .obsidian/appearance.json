@@ -1,0 +1,9 @@
+{
+  "accentColor": "#c8402c",
+  "theme": "obsidian",
+  "cssTheme": "",
+  "baseFontSize": 17,
+  "enabledCssSnippets": [
+    "second-brain"
+  ]
+}

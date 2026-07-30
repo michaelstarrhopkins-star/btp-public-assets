@@ -1,0 +1,97 @@
+filters:
+  and:
+    - 'note.type == "source"'
+properties:
+  author:
+    displayName: Author
+  outlet:
+    displayName: Outlet
+  published:
+    displayName: Published
+  credibility:
+    displayName: Cred
+  verified:
+    displayName: Verified
+  status:
+    displayName: Status
+  url:
+    displayName: Link
+views:
+  - type: table
+    name: Reading queue
+    filters:
+      and:
+        - 'status == "unread"'
+    order:
+      - file.name
+      - outlet
+      - author
+      - published
+      - credibility
+    sort:
+      - property: note.credibility
+        direction: DESC
+      - property: note.published
+        direction: DESC
+
+  - type: table
+    name: Unverified
+    filters:
+      and:
+        - '!verified'
+        - 'status != "unread"'
+    order:
+      - file.name
+      - outlet
+      - published
+      - credibility
+      - url
+    sort:
+      - property: note.credibility
+        direction: ASC
+
+  - type: table
+    name: Mined
+    filters:
+      and:
+        - 'status == "mined"'
+    order:
+      - file.name
+      - outlet
+      - published
+      - credibility
+      - verified
+    sort:
+      - property: note.published
+        direction: DESC
+
+  - type: table
+    name: By outlet
+    groupBy:
+      property: note.outlet
+      direction: ASC
+    order:
+      - file.name
+      - published
+      - credibility
+      - verified
+      - status
+    sort:
+      - property: note.published
+        direction: DESC
+
+  - type: table
+    name: Recent
+    limit: 30
+    filters:
+      and:
+        - 'file.ctime > today() - "60d"'
+    order:
+      - file.name
+      - outlet
+      - published
+      - status
+      - file.ctime
+    sort:
+      - property: file.ctime
+        direction: DESC

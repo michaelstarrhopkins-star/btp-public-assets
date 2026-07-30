@@ -1,0 +1,23 @@
+# Obsidian UI state — machine-specific, changes constantly, causes sync conflicts
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.obsidian/graph.json
+
+# Community plugin binaries and themes — install these per-machine, don't version them
+.obsidian/plugins/
+.obsidian/themes/
+
+# Private / sensitive material. THIS REPO IS PUBLIC.
+# Anything under 99-Private is never committed. Client work, oppo research,
+# unpublished sourcing, contact details, and contracts belong here.
+99-Private/
+
+# OS cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.pyc
